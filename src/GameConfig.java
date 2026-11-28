@@ -58,6 +58,26 @@ public final class GameConfig {
     }
 
     private void parseLines(List<String> lines) {
-        // Implementação do parser chave=valor na Etapa 5
+        for (String line : lines) {
+            String trimmed = line.trim();
+            if (trimmed.isEmpty() || trimmed.startsWith("#") || trimmed.startsWith(";")) {
+                continue;
+            }
+
+            // O limite 2 garante quebra apenas no primeiro '=', preservando padding Base64
+            // (= / ==)
+            // e aceitando chaves com valor vazio (ex.: WorkingDirectory=)
+            String[] parts = trimmed.split("=", 2);
+            if (parts.length < 2) {
+                continue;
+            }
+
+            String key = parts[0].trim();
+            String value = parts[1].trim();
+            assignProperty(key, value);
+        }
+    }
+
+    private void assignProperty(String key, String value) {
     }
 }

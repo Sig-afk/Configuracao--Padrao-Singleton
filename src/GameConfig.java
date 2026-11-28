@@ -1,7 +1,12 @@
-public final class GameConfig {
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
 
-    // Instância única mantida em memória (volatile garante visibilidade entre
-    // threads)
+public final class GameConfig {
+    private static final Path CONFIG_PATH = Path.of("resources", "config.ini");
+
     private static volatile GameConfig instance;
 
     // Identificação e perfil do usuário
@@ -25,15 +30,11 @@ public final class GameConfig {
     private String applicationPath;
     private String workingDirectory;
 
-    // Construtor privado impede instanciação externa (ex.: new GameConfig())
     private GameConfig() {
-        // A leitura do arquivo config.ini será conectada aqui na próxima etapa
+        // Executa o I/O de disco apenas uma vez na criação da instância única
+        loadConfig(CONFIG_PATH);
     }
 
-    /**
-     * Retorna a instância única de GameConfig, criando-a apenas na primeira
-     * chamada.
-     */
     public static GameConfig getInstance() {
         // Double-Checked Locking: evita sincronização após a instância já estar
         // carregada
@@ -45,5 +46,18 @@ public final class GameConfig {
             }
         }
         return instance;
+    }
+
+    private void loadConfig(Path path) {
+        try {
+            List<String> lines = Files.readAllLines(path, StandardCharsets.UTF_8);
+            parseLines(lines);
+        } catch (IOException e) {
+            throw new IllegalStateException("Não foi possível carregar o arquivo de configuração: " + path, e);
+        }
+    }
+
+    private void parseLines(List<String> lines) {
+        // Implementação do parser chave=valor na Etapa 5
     }
 }

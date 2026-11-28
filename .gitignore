@@ -1,0 +1,23 @@
+# Bytecode e pacotes Java compilados
+*.class
+*.jar
+*.war
+*.ear
+
+# Diretórios de saída de build
+bin/
+out/
+target/
+build/
+
+# Arquivos de IDEs e editores
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Arquivos temporários do sistema operacional
+.DS_Store
+Thumbs.db

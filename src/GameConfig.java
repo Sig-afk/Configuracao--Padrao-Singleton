@@ -31,7 +31,7 @@ public final class GameConfig {
     private String windowInfo;
     private String lvWindowInfo;
     private String applicationPath;
-    private String workingDirectory;
+    private String workingDirectory = "";
 
     private GameConfig() {
         // Executa o I/O de disco apenas uma vez na criação da instância única
@@ -117,6 +117,11 @@ public final class GameConfig {
     }
 
     private void loadConfig(Path path) {
+        if (Files.notExists(path)) {
+            throw new IllegalStateException(
+                    "Arquivo de configuração não encontrado em: " + path.toAbsolutePath());
+        }
+
         diskReadCount++;
         try {
             List<String> lines = Files.readAllLines(path, StandardCharsets.UTF_8);
@@ -142,6 +147,9 @@ public final class GameConfig {
             }
 
             String key = parts[0].trim();
+            if (key.isEmpty()) {
+                continue;
+            }
             String value = parts[1].trim();
             assignProperty(key, value);
         }

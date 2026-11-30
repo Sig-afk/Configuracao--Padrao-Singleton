@@ -79,5 +79,42 @@ public final class GameConfig {
     }
 
     private void assignProperty(String key, String value) {
+        switch (key) {
+            case "AppId" -> this.appId = parseInt(key, value);
+            case "BuildId" -> this.buildId = parseInt(key, value);
+            case "UserName" -> this.userName = value;
+            case "Language" -> this.language = value;
+            case "DLCName" -> this.dlcName = value;
+            case "Signature" -> this.signature = value;
+            case "Offline" -> this.offline = parseFlag(key, value);
+            case "AutoDLC" -> this.autoDLC = parseFlag(key, value);
+            case "UpdateDB" -> this.updateDB = parseFlag(key, value);
+            case "WaitForExit" -> this.waitForExit = parseFlag(key, value);
+            case "NoOperation" -> this.noOperation = parseFlag(key, value);
+            case "WindowInfo" -> this.windowInfo = value;
+            case "LVWindowInfo" -> this.lvWindowInfo = value;
+            case "ApplicationPath" -> this.applicationPath = value;
+            case "WorkingDirectory" -> this.workingDirectory = value;
+            default -> {
+            }
+        }
+    }
+
+    private int parseInt(String key, String value) {
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Valor inteiro inválido para '" + key + "': " + value, e);
+        }
+    }
+
+    // Necessário porque Boolean.parseBoolean("1") retorna false em Java
+    private boolean parseFlag(String key, String value) {
+        return switch (value) {
+            case "1" -> true;
+            case "0" -> false;
+            default -> throw new IllegalArgumentException(
+                    "Valor booleano esperado (0 ou 1) para '" + key + "', recebido: " + value);
+        };
     }
 }

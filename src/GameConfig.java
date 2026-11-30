@@ -9,6 +9,9 @@ public final class GameConfig {
 
     private static volatile GameConfig instance;
 
+    // Contador para comprovar que o arquivo é lido apenas uma vez
+    private static int diskReadCount = 0;
+
     // Identificação e perfil do usuário
     private int appId;
     private int buildId;
@@ -109,7 +112,12 @@ public final class GameConfig {
         return instance;
     }
 
+    public static int getDiskReadCount() {
+        return diskReadCount;
+    }
+
     private void loadConfig(Path path) {
+        diskReadCount++;
         try {
             List<String> lines = Files.readAllLines(path, StandardCharsets.UTF_8);
             parseLines(lines);

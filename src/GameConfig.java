@@ -35,6 +35,66 @@ public final class GameConfig {
         loadConfig(CONFIG_PATH);
     }
 
+    public int getAppId() {
+        return appId;
+    }
+
+    public int getBuildId() {
+        return buildId;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public String getLanguage() {
+        return language;
+    }
+
+    public String getDlcName() {
+        return dlcName;
+    }
+
+    public String getSignature() {
+        return signature;
+    }
+
+    public boolean isOffline() {
+        return offline;
+    }
+
+    public boolean isAutoDLC() {
+        return autoDLC;
+    }
+
+    public boolean isUpdateDB() {
+        return updateDB;
+    }
+
+    public boolean isWaitForExit() {
+        return waitForExit;
+    }
+
+    public boolean isNoOperation() {
+        return noOperation;
+    }
+
+    public String getWindowInfo() {
+        return windowInfo;
+    }
+
+    public String getLvWindowInfo() {
+        return lvWindowInfo;
+    }
+
+    public String getApplicationPath() {
+        return applicationPath;
+    }
+
+    public String getWorkingDirectory() {
+        return workingDirectory;
+    }
+
     public static GameConfig getInstance() {
         // Double-Checked Locking: evita sincronização após a instância já estar
         // carregada

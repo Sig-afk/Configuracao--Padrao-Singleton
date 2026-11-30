@@ -35,6 +35,7 @@ public final class GameConfig {
         loadConfig(CONFIG_PATH);
     }
 
+    // Getters e Setters
     public int getAppId() {
         return appId;
     }
@@ -176,5 +177,43 @@ public final class GameConfig {
             default -> throw new IllegalArgumentException(
                     "Valor booleano esperado (0 ou 1) para '" + key + "', recebido: " + value);
         };
+    }
+
+    @Override
+    public String toString() {
+        // Text Block (Java 15+/17) mantém a formatação legível sem concatenações manuais
+        return """
+                === Configurações do Jogo ===
+                AppId            : %d
+                UserName         : %s
+                Language         : %s
+                Offline          : %s
+                AutoDLC          : %s
+                BuildId          : %d
+                DLCName          : %s
+                UpdateDB         : %s
+                Signature        : %s
+                WindowInfo       : %s
+                LVWindowInfo     : %s
+                ApplicationPath  : %s
+                WorkingDirectory : %s
+                WaitForExit      : %s
+                NoOperation      : %s
+                """.formatted(
+                appId,
+                userName,
+                language,
+                offline,
+                autoDLC,
+                buildId,
+                dlcName,
+                updateDB,
+                signature,
+                windowInfo,
+                lvWindowInfo,
+                applicationPath,
+                workingDirectory,
+                waitForExit,
+                noOperation);
     }
 }

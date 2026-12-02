@@ -20,3 +20,41 @@ Atividade de Padrões de Projeto em **Java 17** aplicando o **Padrão Singleton*
 javac -d bin src/*.java
 java -cp bin Main
 ```
+
+## Prompt
+
+Atue como um mentor de engenharia de software. Preciso resolver uma atividade sobre padrões de projeto aplicando o Padrão Singleton para gerenciar o arquivo de configuração de um jogo.
+
+Requisitos da Atividade:
+ Linguagem de programação: Java 17
+ Modelagem: Criar uma classe que represente/modele o arquivo de configuração abaixo, permitindo que outros componentes do software acessem cada campo individualmente (ex: via métodos de acesso/getters ou propriedades).
+ Padrão Singleton: Garantir que o arquivo de configuração seja lido apenas na primeira vez em que for solicitado, mantendo uma única instância carregada em memória para que chamadas subsequentes leiam os dados diretamente da memória.
+ Saída: Ler o arquivo, armazená-lo na instância em memória e imprimir todos os dados carregados.
+
+Arquivo de Configuração:
+
+```ini
+AppId=1649240
+UserName=elamigos
+Language=brazilian
+Offline=0
+AutoDLC=0
+BuildId=10547147
+DLCName=Returnal Pre-Purchase Entitlement
+UpdateDB=1
+Signature=FitGirl
+WindowInfo=LAAAAAAAAAAIP50AAACIAAAATQMAAJACAAA=
+LVWindowInfo=AwAAADEBAAByAAAApQAAAA==
+ApplicationPath=../../../Returnal.exe
+WorkingDirectory=
+WaitForExit=1
+NoOperation=0
+```
+
+
+Regras de Resposta e Fluxo de Trabalho (Obrigatório):
+
+Não me entregue o código completo de uma vez. Guie-me através de um passo a passo incremental.
+Um commit por etapa: Divida o desenvolvimento em etapas pequenas e lógicas. Cada etapa sugerida deve corresponder exatamente a um commit curto no meu repositório Git, agrupando apenas ajustes correlatos para que o histórico conte a história da construção da solução.
+Execução Guiada: Nesta primeira resposta, apresente apenas a visão geral das etapas planejadas e os detalhes da Etapa 1 (com sua respectiva sugestão de commit).
+
